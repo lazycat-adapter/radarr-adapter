@@ -32,9 +32,25 @@ class AdapterContractTest(unittest.TestCase):
         app = mf.get("application", {})
         self.assertEqual(app.get("subdomain"), 'radarr')
         self.assertEqual(bool(app.get("multi_instance", False)), False)
+        self.assertNotIn("routes", app)
+        upstreams = app.get("upstreams") or []
+        self.assertTrue(
+            any(
+                u.get("location") == "/"
+                and u.get("backend") == "http://server:7878"
+                and u.get("disable_trim_location") is True
+                and u.get("use_backend_host") is False
+                for u in upstreams
+            ),
+            f"expected upstream preserving Host header, got {upstreams!r}",
+        )
         svc = mf.get("services", {}).get('server')
         self.assertIsNotNone(svc, "expected service server")
         self.assertEqual(svc.get("binds") or [], ['/lzcapp/run/mnt/home:/data', '/lzcapp/var/conf:/config'])
+        self.assertIn(
+            "RADARR__SERVER__ALLOWEDHOSTS={{ .S.AppDomain }},*.{{ .S.BoxDomain }},server,*.lzcapp",
+            svc.get("environment") or [],
+        )
         self.assertTrue(mf.get("ext_config", {}).get("enable_document_access") is True)
 
 

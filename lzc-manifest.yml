@@ -1,8 +1,11 @@
 application:
   subdomain: radarr
   multi_instance: false
-  routes:
-    - /=http://server.cloud.lazycat.app.radarr.lzcapp:7878
+  upstreams:
+    - location: /
+      backend: http://server:7878
+      disable_trim_location: true
+      use_backend_host: false
 
 services:
   server:
@@ -18,6 +21,7 @@ services:
       - PGID=0
       - UMASK=002
       - TZ=Asia/Shanghai
+      - "RADARR__SERVER__ALLOWEDHOSTS={{ .S.AppDomain }},*.{{ .S.BoxDomain }},server,*.lzcapp"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7878/ping"]
       interval: 30s
