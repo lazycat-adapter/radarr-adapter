@@ -6,11 +6,11 @@ application:
       backend: http://server:7878
       disable_trim_location: true
       use_backend_host: false
-
 services:
   server:
     # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
-    image: registry.lazycat.cloud/aixinyin/linuxserver/radarr:e9b71ed9117ef352
+    # upstream: lscr.io/linuxserver/radarr:7.1.2.11103-ls333@sha256:3b3f67be4ea9fb709e31e00994e793cf1ae920f4ff694c50e982375333783ce1
+    image: registry.lazycat.cloud/peter/linuxserver/radarr:f4b5dc926c2a5edb
     binds:
       # 旧包（商店 v0.0.3）路径保持不变：旧 home 挂到 /data，配置在 /lzcapp/var/conf
       - /lzcapp/run/mnt/home:/data
@@ -28,7 +28,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 30s
-
 # 旧包绑定 /lzcapp/run/mnt/home，保留对旧 home 的兼容访问
 ext_config:
   enable_document_access: true
