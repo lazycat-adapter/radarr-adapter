@@ -39,7 +39,7 @@ images:
   - id: server
     target: service
     service: server
-    source: lscr.io/linuxserver/radarr:{source_tag}
+    source: lscr.io/linuxserver/radarr:{tag}
     delivery:
       mode: lazycat
 
