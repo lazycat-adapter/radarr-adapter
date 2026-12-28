@@ -6,7 +6,7 @@ source:
     revision: 5062c25eaa5590661d9358c9b0fcca72a6fab86b
     tag: 7.1.2.11103-ls333
 fingerprint: sha256:8342acfda2ad51db9278cceabffa7142c17775273ec1dd9e375fa8afd844865a
-status: packaged
+status: submitted
 images:
     - id: server
       source_ref: lscr.io/linuxserver/radarr:7.1.2.11103-ls333@sha256:3b3f67be4ea9fb709e31e00994e793cf1ae920f4ff694c50e982375333783ce1
@@ -87,3 +87,18 @@ application:
 
         This list of changes was [auto generated](https://dev.azure.com/Radarr/961c82cf-1428-4ab0-9257-63be1671eac8/_release?releaseId=252&_a=release-summary).</details>
 packaged_at: 2026-12-28T09:07:06.07183356Z
+reviews:
+    - id: 26555
+      source:
+        kind: git
+        version: 7.1.2
+        ref: refs/tags/7.1.2.11103-ls333
+        revision: 5062c25eaa5590661d9358c9b0fcca72a6fab86b
+        tag: 7.1.2.11103-ls333
+      fingerprint: sha256:8342acfda2ad51db9278cceabffa7142c17775273ec1dd9e375fa8afd844865a
+      application_version: 7.1.2
+      lpk_sha256: b7e5c015c026c2ef6fac38c22c2503af374ee76a816754be6147060ac261c47e
+      status: waiting
+      created_at: 2026-12-28T09:07:20.991Z
+      submitted_at: 2026-12-28T09:07:21.118714378Z
+      checked_at: 2026-12-28T09:07:21.118715019Z
